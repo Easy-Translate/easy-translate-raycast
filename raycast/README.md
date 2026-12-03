@@ -1,16 +1,15 @@
 # Easy Translate LLM
 
-Translate text with the LLM of your choice. Connect any OpenAI-compatible API, a cloud service or a server on your own computer, and translate typed text, selected text, the clipboard or a region of the screen.
+Translate text with the LLM of your choice. Connect any OpenAI-compatible API, a cloud service or a server on your own computer, and translate typed text, selected text or the clipboard.
 
 ## Commands
 
-| Command                 | What it does                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------- |
-| Translate               | Type or paste text, choose the languages and translate it.                                    |
-| Translate Selected Text | Translates the text selected in the frontmost app.                                            |
-| Translate Clipboard     | Translates the clipboard text. If the clipboard holds an image, its text is recognized first. |
-| Translate Screen Region | Select a region of the screen to recognize and translate its text.                            |
-| Translation History     | Browse, copy, edit and delete past translations.                                              |
+| Command                 | What it does                                               |
+| ----------------------- | ---------------------------------------------------------- |
+| Translate               | Type or paste text, choose the languages and translate it. |
+| Translate Selected Text | Translates the text selected in the frontmost app.         |
+| Translate Clipboard     | Translates the text in the clipboard.                      |
+| Translation History     | Browse, copy, edit and delete past translations.           |
 
 ## Setup
 
@@ -44,32 +43,18 @@ Supported languages: Japanese, English, Chinese (Simplified and Traditional), Ko
 
 ## Shortcuts in the Result View
 
-| Action                 | Windows            |
-| ---------------------- | ------------------ |
-| Copy Translation       | `Enter`            |
-| Paste to Active App    | `Ctrl` `Enter`     |
-| Swap Languages         | `Ctrl` `Shift` `S` |
-| Change Target Language | `Ctrl` `L`         |
-| Edit Input             | `Ctrl` `E`         |
-| Retranslate            | `Ctrl` `R`         |
+| Action                 | macOS       | Windows            |
+| ---------------------- | ----------- | ------------------ |
+| Copy Translation       | `↵`         | `Enter`            |
+| Paste to Active App    | `⌘` `↵`     | `Ctrl` `Enter`     |
+| Swap Languages         | `⌘` `⇧` `S` | `Ctrl` `Shift` `S` |
+| Change Target Language | `⌘` `L`     | `Ctrl` `L`         |
+| Edit Input             | `⌘` `E`     | `Ctrl` `E`         |
+| Retranslate            | `⌘` `R`     | `Ctrl` `R`         |
 
 **Swap Languages** uses the translation as the new input and translates it back.
 
-## Text Recognition
-
-Text in images is recognized on your device.
-
-Windows can only recognize languages whose OCR component is installed. To add one:
-
-1. Open **Settings → Time & language → Language & region**.
-2. Select **Add a language** and choose the language you want to read.
-3. Make sure **Optical character recognition** is installed under the language's **Language options**.
-
-The first OCR-capable language in your Windows language list is used. If that language is Japanese, Chinese or Korean, also install English: images that contain only Latin text are then read again with it, which is more accurate.
-
-Translate Screen Region uses the Windows screen snipping overlay, so the snip replaces the clipboard content.
-
 ## Privacy
 
-- Text is sent only to the API you configure. Images are not sent.
+- Text is sent only to the API you configure.
 - The history is stored locally in Raycast and keeps the latest 100 translations. Turn off **Save History** to stop saving new ones.

@@ -1,5 +1,5 @@
 name: macOS test report
-description: Report how the macos branch works on your Mac
+description: Report how the extension works on your Mac
 title: "macOS test: "
 body:
   - type: markdown
@@ -9,7 +9,7 @@ body:
     id: environment
     attributes:
       label: Environment
-      placeholder: "macOS version, Mac model, Raycast version, Xcode version"
+      placeholder: "macOS version, Mac model, Raycast version, Node.js version"
     validations:
       required: true
   - type: checkboxes
@@ -19,16 +19,15 @@ body:
       description: Leave a box unchecked if it failed or you did not try it.
       options:
         - label: "1. Build"
-        - label: "2. Five commands are shown"
+        - label: "2. Four commands are shown"
         - label: "3. Translate"
-        - label: "4. Swap Languages"
-        - label: "5. Translate Selected Text"
-        - label: "6. Translate Clipboard: text"
-        - label: "7. Translate Clipboard: screenshot"
-        - label: "8. Translate Clipboard: image file"
-        - label: "9. Translate Screen Region"
-        - label: "10. Cancel with Esc"
-        - label: "11. Translation History"
+        - label: "4. Streaming"
+        - label: "5. Swap Languages"
+        - label: "6. Change Target Language"
+        - label: "7. Paste to Active App"
+        - label: "8. Translate Selected Text"
+        - label: "9. Translate Clipboard"
+        - label: "10. Translation History and Edit Input"
   - type: textarea
     id: problems
     attributes:
