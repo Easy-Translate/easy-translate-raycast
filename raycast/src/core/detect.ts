@@ -30,6 +30,13 @@ const KANA_LETTER = /[ぁ-ゖゝ-ゟァ-ヺヽ-ヿㇰ-ㇿｦ-ｯｱ-ﾝ]/u;
 /** Share of kana among letters above which the text is Japanese. */
 const KANA_SHARE = 0.1;
 
+/** Han and kana letters. */
+const CJK_LETTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/** Han, kana and Japanese punctuation, for removing noise. */
+const CJK_CHARACTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー・、。「」]/gu;
+/** Below this share of letters, Han and kana are treated as noise. */
+const CJK_NOISE_SHARE = 0.1;
+
 /** Scripts used by exactly one of the supported languages. */
 const SCRIPT_RULES: [RegExp, LanguageCode][] = [
   [/\p{Script=Hangul}/u, "ko"],
@@ -96,7 +103,11 @@ export function detectLanguage(text: string): LanguageCode | undefined {
     }
   }
 
-  const detected = TINYLD_TO_LANGUAGE[detect(sample, { only: TINYLD_CANDIDATES })];
+  // tinyld answers Japanese or Chinese for a single kana or Han character, so a
+  // few of them in other text (e.g. icons misread by OCR) are left out.
+  const statistical = scriptShare(sample, CJK_LETTER) < CJK_NOISE_SHARE ? sample.replace(CJK_CHARACTER, " ") : sample;
+
+  const detected = TINYLD_TO_LANGUAGE[detect(statistical, { only: TINYLD_CANDIDATES })];
   if (detected === "zh-Hans") {
     return detectChineseScript(sample);
   }

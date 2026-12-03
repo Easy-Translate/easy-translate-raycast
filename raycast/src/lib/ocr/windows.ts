@@ -75,11 +75,14 @@ function Invoke-Ocr([string]$path) {
     $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
     $lines = @($result.Lines | ForEach-Object { $_.Text })
     $text = $lines -join "${"`"}n"
-    # A CJK engine misreads Latin text. If nothing CJK was found and an OCR
+    # A CJK engine misreads Latin text. If the text is mostly Latin and an OCR
     # language for Latin script is installed (English first), read it again.
-    # Kana letters only: the engine also outputs ・ and ー for Latin punctuation.
+    # A few CJK letters (under 10%) are usually misread icons. Kana letters
+    # only: the engine also outputs ・ and ー for Latin punctuation.
     $cjk = '[ぁ-ゖァ-ヺ一-鿿가-힯]'
-    if ($engine.RecognizerLanguage.LanguageTag -match '^(ja|zh|ko)' -and $text -notmatch $cjk) {
+    $letters = [regex]::Matches($text, '\p{L}').Count
+    $cjkShare = if ($letters -gt 0) { [regex]::Matches($text, $cjk).Count / $letters } else { 1 }
+    if ($engine.RecognizerLanguage.LanguageTag -match '^(ja|zh|ko)' -and $cjkShare -lt 0.1) {
       $latin = @([Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages | Where-Object { $_.LanguageTag -notmatch '^(ja|zh|ko)' })
       $preferred = @($latin | Where-Object { $_.LanguageTag -like 'en*' }) + $latin | Select-Object -First 1
       if ($preferred -ne $null) {

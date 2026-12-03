@@ -7,7 +7,13 @@ export type { OcrResult } from "./types";
 const CJK = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}ー々〆〇、。，．・「」『』（）！？：；";
 const SPACE_BETWEEN_CJK = new RegExp(`(?<=[${CJK}])[ \\t\\u3000]+(?=[${CJK}])`, "gu");
 
-const CJK_LETTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const CJK_LETTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
+
+/** A line is Latin when CJK letters are under 10% of its letters (a few are misread icons). */
+function isLatinLine(line: string): boolean {
+  const letters = line.match(/\p{L}/gu)?.length ?? 0;
+  return letters > 0 && (line.match(CJK_LETTER)?.length ?? 0) / letters < 0.1;
+}
 
 /**
  * Fixes typical misreads of a CJK OCR engine on a line of Latin text:
@@ -25,8 +31,8 @@ function fixLatinLine(line: string): string {
 
 /**
  * Tidies OCR output. Windows OCR puts spaces between Japanese/Chinese
- * characters; they are removed. When the engine is a CJK one, lines without
- * CJK letters get common Latin misreads fixed.
+ * characters; they are removed. When the engine is a CJK one, mostly Latin
+ * lines get common Latin misreads fixed.
  */
 export function cleanOcrText(text: string, engineLanguage?: string): string {
   const cjkEngine = /^(ja|zh|ko)/i.test(engineLanguage ?? "");
@@ -35,7 +41,7 @@ export function cleanOcrText(text: string, engineLanguage?: string): string {
     .split("\n")
     .map((line) => {
       const cleaned = line.replace(SPACE_BETWEEN_CJK, "").trim();
-      return cjkEngine && !CJK_LETTER.test(cleaned) ? fixLatinLine(cleaned) : cleaned;
+      return cjkEngine && isLatinLine(cleaned) ? fixLatinLine(cleaned) : cleaned;
     })
     .join("\n")
     .trim();
