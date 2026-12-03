@@ -1,0 +1,36 @@
+name: macOS test report
+description: Report how the macos branch works on your Mac
+title: "macOS test: "
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for testing! Please do not include API keys or private text."
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "macOS version, Mac model, Raycast version, Xcode version"
+    validations:
+      required: true
+  - type: checkboxes
+    id: passed
+    attributes:
+      label: What worked
+      description: Leave a box unchecked if it failed or you did not try it.
+      options:
+        - label: "1. Build"
+        - label: "2. Five commands are shown"
+        - label: "3. Translate"
+        - label: "4. Swap Languages"
+        - label: "5. Translate Selected Text"
+        - label: "6. Translate Clipboard: text"
+        - label: "7. Translate Clipboard: screenshot"
+        - label: "8. Translate Clipboard: image file"
+        - label: "9. Translate Screen Region"
+        - label: "10. Cancel with Esc"
+        - label: "11. Translation History"
+  - type: textarea
+    id: problems
+    attributes:
+      label: Problems
+      description: What failed, the error message, and anything you did not try.
