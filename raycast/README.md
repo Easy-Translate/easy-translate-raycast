@@ -54,6 +54,10 @@ Supported languages: Japanese, English, Chinese (Simplified and Traditional), Ko
 
 **Swap Languages** uses the translation as the new input and translates it back.
 
+## If the Selected Text Cannot Be Read
+
+Some apps do not share their selection with Raycast, for example Notepad on Windows 11. Copy the text and run **Translate Clipboard** instead. The error screen of **Translate Selected Text** has a button that opens it.
+
 ## Privacy
 
 - Text is sent only to the API you configure.
